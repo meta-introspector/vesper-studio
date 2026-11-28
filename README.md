@@ -1,4 +1,8 @@
-playbook language
+https://vesper.cicada71.net/ is a public site. 
+you can use this language to construct urls to visualize math.
+
+#playbook language
+
 Finding your way around. The row of tabs under the title chooses a workspace, and the rendering is in all of them. make is the playbook beside the picture; render & save is the size, frame rate, palette and every export; bench is the workbench (blocks, syntax diagrams, whole posts, delivery to a platform, what a frame costs, and the libraries); lab is mutation, breeding, the arena, the thread and the token; share & files is the gallery, the proof codec and the trace; and everything puts every pane on screen at once. The choice is remembered, and a link that addresses a pane (#el=pane.lab) opens the workspace that holds it. The two saves people want most — the animated GIF and the current frame as a PNG — sit directly under the picture, in every workspace.#
 
 Starting out. demo in the top bar replays the two-minute guided tour: each step loads a playbook that plays while it is explained, rings the control it names and opens the workspace that holds it. The arrow keys step it and Esc ends it. my Wikipedia is the other way in: give it your name and the handle you edit under and it asks the public Wikipedia API — anonymously, read-only — what you have edited, reads those articles for numbers, and offers each as a rendering: the tables as curves or bars, the infobox figures as a card, the article's own growth in bytes, and your edits month by month. draw it writes the playbook, provenance and all, and it is then an ordinary playbook. Your name and handle stay in this browser; forget me removes them, and nothing is ever uploaded.#
