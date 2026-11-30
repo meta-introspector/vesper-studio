@@ -1,8 +1,8 @@
 https://vesper.cicada71.net/ is a public site. 
 you can use this language to construct urls to visualize math.
 
-#playbook language
-
+# playbook language
+```
 Finding your way around. The row of tabs under the title chooses a workspace, and the rendering is in all of them. make is the playbook beside the picture; render & save is the size, frame rate, palette and every export; bench is the workbench (blocks, syntax diagrams, whole posts, delivery to a platform, what a frame costs, and the libraries); lab is mutation, breeding, the arena, the thread and the token; share & files is the gallery, the proof codec and the trace; and everything puts every pane on screen at once. The choice is remembered, and a link that addresses a pane (#el=pane.lab) opens the workspace that holds it. The two saves people want most — the animated GIF and the current frame as a PNG — sit directly under the picture, in every workspace.#
 
 Starting out. demo in the top bar replays the two-minute guided tour: each step loads a playbook that plays while it is explained, rings the control it names and opens the workspace that holds it. The arrow keys step it and Esc ends it. my Wikipedia is the other way in: give it your name and the handle you edit under and it asks the public Wikipedia API — anonymously, read-only — what you have edited, reads those articles for numbers, and offers each as a rendering: the tables as curves or bars, the infobox figures as a card, the article's own growth in bytes, and your edits month by month. draw it writes the playbook, provenance and all, and it is then an ordinary playbook. Your name and handle stay in this browser; forget me removes them, and nothing is ever uploaded.#
@@ -69,6 +69,6 @@ Share targets. Pick a share target in the export panel and the settings above it
 
 User code. A script block may define draw(hs) or simply run statements. hs carries t, width, height, env (the animated parameters), pointer, a persistent state, the projection px(x) py(y) ux(px) uy(py), and the commands line rect circle poly path text. It runs in an iframe sandbox="allow-scripts": no access to this page, and whatever it returns is re-validated before anything is drawn. Markup in an svg block is whitelisted — scripts, event handlers and unsafe URLs are dropped, and the studio tells you what it dropped.#
 
-Channels usable in key: any parameter name, plus zoom, camx, camy, and in a 3-D playbook camz (the eye) and camtx, camty, camtz (the target). Easings: linear, in, out, inOut, smooth, smoother, cubicIn, cubicOut, sine, step, bounce.#
-
+Channels usable in key: any parameter name, plus zoom, camx, camy, and in a 3-D playbook camz (the eye) and camtx, camty, camtz (the target). Easings: linear, in, out, inOut, smooth, smoother, cubicIn, cubicOut, sine, step, bounce.
+```
 Maths: + - * / ^ %, comparisons, && ||, if(c, a, b), and sin cos tan asin acos atan atan2 sinh cosh tanh exp log ln log2 log10 sqrt cbrt abs sign floor ceil round min max clamp step smoothstep lerp hypot mod fract saw tri square gauss, with pi, tau, e. Implicit products such as 2x and 3sin(t) are understood
