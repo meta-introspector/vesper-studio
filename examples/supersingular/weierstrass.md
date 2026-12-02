@@ -2,7 +2,7 @@
 
 Open each playbook in Hesper Studio, press play, and scrub to a section using the times below. Each time is relative to its own playbook.
 
-The source article is [saved here](sources/weierstrass-elliptic-functions.wikitext). Reference lists and external links are collected below rather than animated.
+
 
 ## 1. Foundations
 
