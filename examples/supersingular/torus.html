@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>06 · The 31 → 37 → 41 detour</title>
+<style>
+  :root { --bg:#060912; --fg:#cfd8f0; --dim:#6b7390; --blue:#7ad7ff; --green:#72ffa8; --gold:#ffd479; --red:#ff7272; --fr:#2a3350; }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--fg); font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:24px; line-height:1.5; }
+  h1 { font-size:20px; font-weight:500; margin:0 0 4px; color:#fff; }
+  p { margin:6px 0; color:var(--dim); font-size:13px; max-width:82ch; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  canvas { display:block; background:#0a0f1e; border:1px solid var(--fr); border-radius:4px; }
+  .panel { border:1px solid var(--fr); border-radius:4px; padding:12px; background:#0a0f1e; font-size:13px; }
+  select { background:#141c30; color:var(--fg); border:1px solid var(--fr); padding:4px 8px; font-family:inherit; font-size:13px; border-radius:3px; }
+</style>
+</head>
+<body>
+
+<h1>06 · The detour: 31 → 37 → 41</h1>
+<p>The count of supersingular j-invariants is T = n + a + b, where p − 1 = 12n + 6a + 4b. Blue bricks are 12n, gold are 6a, red are 4b. The question is whether all T are F<sub>p</sub>-rational.</p>
+
+<div class="row">
+  <div class="panel">
+    <label><select id="p">
+      <option value="31">p = 31</option>
+      <option value="37" selected>p = 37</option>
+      <option value="41">p = 41</option>
+    </select></label>
+    <div id="verdict" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<canvas id="cv" width="900" height="540"></canvas>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  function mod(x,p){ return ((x%p)+p)%p; }
+  function powmod(b,e,m){ let r=1;b=mod(b,m);while(e>0){if(e&1)r=(r*b)%m;b=(b*b)%m;e>>=1;}return r; }
+  function chi(a,p){ a=mod(a,p); if(a===0)return 0; return powmod(a,(p-1)/2,p)===1?1:-1; }
+
+  function analyze(p){
+    const chiTab=new Array(p); for(let v=0;v<p;v++)chiTab[v]=chi(v,p);
+    const ss=new Map();
+    for(let a=0;a<p;a++)for(let b=0;b<p;b++){
+      const den=mod(4*a*a*a+27*b*b,p);
+      if(den===0) continue;
+      let s=0; for(let x=0;x<p;x++) s+=chiTab[mod(x*x*x+a*x+b,p)];
+      if(s===0){
+        const j=mod(mod(1728*4*a*a*a,p)*powmod(den,p-2,p),p);
+        if(!ss.has(j)) ss.set(j,{a,b});
+      }
+    }
+    return ss;
+  }
+  function decompOf(p){
+    const m=p-1,n=Math.floor(m/12),r=m%12;
+    let a=0,b=0;
+    if(r===4)b=1; else if(r===6)a=1; else if(r===10){a=1;b=1;}
+    return {n,a,b,T:n+a+b};
+  }
+  const cache=new Map();
+  function analyzeCached(p){ if(!cache.has(p)) cache.set(p,analyze(p)); return cache.get(p); }
+
+  function draw(){
+    const p=parseInt($('p').value);
+    const d=decompOf(p);
+    const ss=analyzeCached(p);
+    const cv=$('cv'), ctx=cv.getContext('2d');
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#0a0f1e'; ctx.fillRect(0,0,W,H);
+
+    const label=(s,x,y,c)=>{ ctx.fillStyle=c||'#cfd8f0'; ctx.font='13px ui-monospace,monospace'; ctx.fillText(s,x,y); };
+    label('p = '+p, 40, 26, '#fff');
+    label('p − 1 = '+(p-1)+' = 12·'+d.n+' + 6·'+d.a+' + 4·'+d.b+'   (T = n+a+b = '+d.T+')', 110, 26, '#6b7390');
+
+    const cols=12, bw=44, bh=26, gap=6, x0=40, y0=54;
+    for(let r=0;r<d.n;r++)for(let c=0;c<cols;c++){
+      ctx.fillStyle='#1c3a5c'; ctx.fillRect(x0+c*(bw+gap), y0+r*(bh+gap), bw, bh);
+      ctx.strokeStyle='#7ad7ff'; ctx.lineWidth=1;
+      ctx.strokeRect(x0+c*(bw+gap)+0.5, y0+r*(bh+gap)+0.5, bw-1, bh-1);
+    }
+    if(d.a>0)for(let c=0;c<6;c++){
+      ctx.fillStyle='#5c4a1c'; ctx.fillRect(x0+c*(bw+gap), y0+d.n*(bh+gap), bw, bh);
+      ctx.strokeStyle='#ffd479'; ctx.strokeRect(x0+c*(bw+gap)+0.5, y0+d.n*(bh+gap)+0.5, bw-1, bh-1);
+    }
+    if(d.b>0){
+      const yOff=y0+(d.n+d.a)*(bh+gap);
+      for(let c=0;c<4;c++){
+        ctx.fillStyle='#5c1c2a'; ctx.fillRect(x0+c*(bw+gap), yOff, bw, bh);
+        ctx.strokeStyle='#ff7272'; ctx.strokeRect(x0+c*(bw+gap)+0.5, yOff+0.5, bw-1, bh-1);
+      }
+    }
+
+    const bx0=40, bx1=W-40, by=410;
+    const pitch=(bx1-bx0)/p;
+    const r0=Math.min(10, pitch*0.42);
+    label('supersingular j in F_'+p+'  (found '+ss.size+' of T = '+d.T+')', bx0, by-40, '#6b7390');
+    ctx.strokeStyle='#1a2338'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(bx0,by); ctx.lineTo(bx1,by); ctx.stroke();
+    const ssSet=new Set(ss.keys());
+    for(let j=0;j<p;j++){
+      const x=bx0+(j+0.5)*pitch;
+      ctx.beginPath(); ctx.arc(x, by, ssSet.has(j)?r0:r0*0.45, 0, 2*Math.PI);
+      if(ssSet.has(j)){ ctx.fillStyle='#72ffa8'; ctx.fill(); label(String(j), x-6, by+26, '#72ffa8'); }
+      else { ctx.fillStyle='#2a3350'; ctx.fill(); }
+    }
+    ctx.fillStyle='#6b7390'; ctx.font='10px ui-monospace,monospace';
+    for(let j=0;j<p;j+=5) ctx.fillText(String(j), bx0+(j+0.5)*pitch-4, by-14);
+
+    const ok=ss.size===d.T;
+    let v='<strong style="color:#fff">p = '+p+'</strong><br><br>';
+    v+='T = '+d.T+' supersingular j-invariants in F̄<sub>'+p+'</sub><br>';
+    v+='found in F<sub>'+p+'</sub>: <strong style="color:'+(ok?'#72ffa8':'#ff7272')+'">'+ss.size+' / '+d.T+'</strong><br><br>';
+    if(ok){
+      v+='<span style="color:#72ffa8">✓ every supersingular j is F_'+p+'-rational.</span><br>';
+      v+='p = '+p+' is in Ogg\'s list; X<sub>0</sub>('+p+')<sup>+</sup> has genus 0.';
+    }else{
+      v+='<span style="color:#ff7272">✗ '+(d.T-ss.size)+' escape to F_'+p+'².</span><br>';
+      v+='p = '+p+' is not in Ogg\'s list; X<sub>0</sub>('+p+')<sup>+</sup> has genus 1.';
+    }
+    $('verdict').innerHTML=v;
+  }
+  $('p').addEventListener('change',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
